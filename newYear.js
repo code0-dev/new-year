@@ -2,7 +2,8 @@
     // COUNTDOWN
     // =====================================
 
-
+const form = document.getElementById("comment-form");
+const sendBtn = document.getElementById("send-btn");
 
     let celebrationStarted = false;
 
@@ -96,12 +97,49 @@
       wishResult.style.display = "block";
 
 
-        /* document.getElementById("visitor-name").value = name;
+        document.getElementById("visitor-name").value = name;
         document.getElementById("comment").value = randomWish.message;
-        document.getElementById("send-btn").click();*/
+        sendBtn.click();
     }); 
 
 
+form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    sendBtn.disabled = true;
+    sendBtn.textContent = "Sending...";
+
+    try {
+        const response = await fetch(
+            "https://api.web3forms.com/submit",
+            {
+                method: "POST",
+                body: JSON.stringify(
+                    Object.fromEntries(new FormData(form))
+                ),
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                }
+            }
+        );
+
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+            form.reset();
+            sendBtn.textContent = "Send";
+        } else {
+            alert("Message could not be sent. Please try again.");
+        }
+
+    } catch (error) {
+        alert("Something went wrong. Please try again.");
+    } finally {
+        sendBtn.disabled = false;
+        sendBtn.textContent = "Send";
+    }
+});
 
     function escapeHTML(value) {
       return value.replace(/[&<>"']/g, char => ({
