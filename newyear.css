@@ -251,6 +251,10 @@
       border: 1px solid #00d9ff30;
     }
 
+.hidden {
+      display: none;
+    }
+
     footer {
       margin-top: 50px;
       color: #69738f;
